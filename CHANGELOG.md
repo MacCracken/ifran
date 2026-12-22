@@ -7,6 +7,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.5.2] - 2026-12-21
+
+### Changed
+
+- **Toolchain: cyrius `6.7.18` → `6.7.24`**, the last 6.7.x release, with every dep at its latest
+  release: **patra 1.16.6 → 1.17.3**, **sigil 3.13.15 → 3.14.10**, **tula 1.6.1 → 1.13.0** and
+  **cmdit 1.5.0 → 1.5.1**. `lib/` is the full 6.7.24 snapshot plus the four deps, and `cyrius.lock`
+  is regenerated. No source change; the suite passes on x86_64 and under qemu-aarch64.
+- **A new `ifran.db` is readable by its owner only** (mode `0600`; it was `0644`), from patra 1.17. A
+  database that already exists keeps its mode. ⚠ Another account that read `ifran.db` directly
+  needs access granted to it on a new install.
+- **`dataset validate` fails JSONL lines it used to pass.** A line that broke after its first pair,
+  such as `{"c": 3, bad}`, counted as good, because bayan returned the pairs before the break.
+  It now returns none, so the line is reported and the corpus fails.
+
 ## [2.5.1] - 2026-11-05
 
 The roadmap's 2.5.x packaging work: releases now ship an aarch64 binary and a

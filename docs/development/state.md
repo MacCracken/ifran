@@ -6,6 +6,10 @@
 
 ## Version
 
+**2.5.2 — 2026-12-21 (toolchain).** cyrius `6.7.24` with every dep at its latest
+tag. A new `ifran.db` is `0600`, and `dataset validate` fails JSONL lines that
+break after their first pair. Suite **186/186**. Detail in CHANGELOG `[2.5.2]`.
+
 **2.5.1 — 2026-11-05 (packaging).** Releases ship an aarch64 binary and a
 multi-arch image (`ghcr.io/maccracken/ifran`, amd64 + arm64); CI runs the
 suite as aarch64 code under qemu and dry-runs the image; zugot's `ai/` and
@@ -86,8 +90,8 @@ CLI on **cmdit** (generated help/version/errors). Exit codes: `run` = child's,
 
 ## Toolchain & deps
 
-- **Cyrius pin**: `6.7.18` (cyrius.cyml).
-- Deps: patra 1.16.6 · sigil 3.13.15 · tula 1.6.1 · cmdit 1.5.0, the latest
+- **Cyrius pin**: `6.7.24` (cyrius.cyml).
+- Deps: patra 1.17.3 · sigil 3.14.10 · tula 1.13.0 · cmdit 1.5.1, the latest
   tag of each (pins + watch: [`dependency-watch.md`](dependency-watch.md)).
 - **Git first**: a default `cyrius deps` / `build` / `test` resolves the
   tags, sibling checkouts or not. `CYRIUS_LOCAL=1` / `--local` builds the
@@ -97,7 +101,7 @@ CLI on **cmdit** (generated help/version/errors). Exit codes: `run` = child's,
 
 ## Tests / quality
 
-- `tests/ifran.tcyr` — **186/186** on cyrius 6.7.18, x86_64 and aarch64 (jobspec, executor incl. failure paths, keys,
+- `tests/ifran.tcyr` — **186/186** on cyrius 6.7.24, x86_64 and aarch64 (jobspec, executor incl. failure paths, keys,
   model store incl. tamper-detection, datasets incl. dedup, sweeps incl.
   seeded-random reproducibility, evals, prefs incl. JSON-escaping round-trip).
   All against `/tmp`.
