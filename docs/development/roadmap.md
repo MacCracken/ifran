@@ -25,6 +25,13 @@ release line is the earliest an item could land, not a promise that it will.
   so it needs hoosh serving (or the Lane 4 re-wire) to have something to score.
   The exit-code gate + metric extraction stays the default.
 
+- **A signed shard manifest must not be stored as `verified`** (*trigger*: tula and anukulana make shard sets the
+  normal way to store a big model). A manifest is an ordinary signed tula file with no tensors, and `src/store.cyr`
+  runs `tula_verify` on the one file it is given. So ifran would record `verified` although no shard was hashed or
+  copied. Open a manifest with tula's `tula_set_open`, which checks every shard, and store the whole set; or refuse
+  one. Done when a set with one changed byte in one shard is refused, in a test. Found 2026-12-22 by reading the code;
+  not reproduced.
+
 ## 2.7.x — server stage
 
 - **Lane 6 — approval, quotas, journal depth.** Job approval gates, per-set
